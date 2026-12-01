@@ -1,0 +1,206 @@
+* {
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #dc14ad, #e798d5);
+    color: #000000;
+    /*background: linear-gradient(135deg, #ed74a9, #d0acbc);*/
+    /*color: #f1f1f1;*/
+    background-image: url("fondecran.jpg");
+    display: flex;
+    flex-direction: column;
+    align-items: center;    
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* HEADER */
+header {
+    width: 100%;
+    height: 70px;
+    background: #000000;
+    color: #eeeeee;
+    display: flex;
+    align-items: center; /* Centre verticalement tout le header */
+    justify-content: space-between; /* Titre à gauche, toggle à droite */
+    padding: 0 20px; /* marge à gauche et à droite du header */
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+    position: sticky;
+    top: 0;
+}
+
+.brand h1 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin: 20px;
+}
+
+/* Conteneur de droite : texte + toggle */
+.right-space {
+    display: flex;
+    align-items: center; /* centre verticalement texte + toggle */
+    gap: 10px; /* espace entre texte et toggle */
+    margin: 20px;
+}
+
+.right-space h1 {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin: 0; /* supprime les marges par défaut */
+}
+
+/* Toggle */
+.toggle {
+    display: none; /* cacher l’input checkbox */
+}
+
+.label {
+    background-color: #000000;
+    width: 80px;
+    height: 40px;
+    border-radius: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center; /* centre verticalement la balle */
+    padding: 1.5px;
+    position: relative;
+    transition: background-color 0.3s;
+}
+.toggle:checked + .label{ background-color: #e5b4e1;}
+
+.ball {
+    background-color: #d2a9c9;
+    width: 37px;
+    height: 37px;
+    border-radius: 50%;
+    transition: transform 0.3s, background-color 0.3s;
+     transform: translateX(1.5px)
+}
+
+
+/* Animation du toggle */
+.toggle:checked + .label .ball {
+    transform: translateX(41.5px);
+    background-color:rgb(0, 0, 0);}
+
+
+/* CONTENU PRINCIPAL */
+.container {
+    display: flex;    
+    align-items: center;        
+    justify-content: center;
+    flex-direction: column;
+    padding: 40px;
+}
+
+/* STATUS PANEL */
+.status-panel {
+    background: rgba(241, 184, 216, 0.8);
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px #fd00c2;
+}
+
+.status-item {
+    margin: 10px 0;
+    font-size: 18px;
+}
+
+.status-label {
+    color: #3a052e;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+/* CONTROLES DE JEU */
+.game-controls {
+    text-align: center;
+    margin: 30px auto;
+}
+
+.game-controls .row {
+    display: flex;
+    justify-content: center;
+    margin: 8px 0;
+}
+
+.game-controls button {
+    width: 60px;
+    height: 60px;
+    margin: 5px;
+    font-size: 20px;
+    font-weight: bold;
+    background: #000000;
+    color: #e6bfdd;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.game-controls button:hover,
+.game-controls button.active {
+    background: #000000;
+    transform: scale(1.05);
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        height: auto;
+        padding: 15px;
+    }
+
+    .container {
+        padding: 20px;
+    }
+
+    .game-controls button {
+        width: 50px;
+        height: 50px;
+    }
+}
+
+/* Conteneur du radar */
+#vision-container {
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+/* Styles pour le mode automatique */
+#auto-mode-panel {
+    text-align: center;
+}
+
+#auto-mode-panel h2 {
+    color: #000000;
+    margin-bottom: 10px;
+}
+
+#auto-mode-panel p {
+    margin-bottom: 20px;
+    color: #101010;
+}
+
+#vision {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+
+

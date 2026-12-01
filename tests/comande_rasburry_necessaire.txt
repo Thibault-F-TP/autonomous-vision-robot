@@ -1,0 +1,92 @@
+pip install smbus2 RPi.GPIO
+git clone https://github.com/DFRobot/DFRobot_DC_Motor_Driver_HAT
+cd DFRobot_DC_Motor_Driver_HAT/python
+sudo python3 setup.py install
+
+
+
+
+
+# test provenant du forum telecom
+
+Activer I2C :
+
+Sur le Raspberry :
+
+sudo raspi-config
+
+Aller dans « Interfacing options »
+
+Aller dans I2C
+
+Activer
+
+Détecter la carte :
+
+i2cdetect -l
+
+Si la commande est introuvable, utiliser Apt :
+
+
+sudo apt install i2c-tools
+
+Normalement, il devrait y avoir « i2c-1 » dans les résultats, si vous avez « i2c-8 » vous pouvez sauter l’étape suivante.
+
+Faire apparaitre « i2c-8 » :
+
+sudo nano /boot/firmware/config.txt
+
+Commenter la ligne contenant « i2c_arm=on »
+
+Et rajouter la ligne « dtoverlay=i2c-gpio,i2c_gpio_sda=2,i2c_gpio_scl=3,bus=8 »
+
+Sauvegarder le fichier
+
+Relancer le Raspberry :
+
+
+sudo reboot
+
+
+i2cdetect -l
+
+Normalement, vous devriez avoir « i2c-8 » dans les résultats
+
+Installer la bibliothèque python :
+
+sudo apt install python3-smbus
+
+Connexion physique du moteur
+Dénuder les câbles des moteurs
+
+Pour les branchements, l’ordre est le suivant :
+
+Pour la batterie : rouge sur plus, noir sur moins
+
+[!WARNING]
+Il est fondamental de connecter la batterie pour alimenter les moteurs, l’usb-c ne suffit pas
+
+En étant face au port USB-c du Raspberry et en partant de la gauche, l’ordre est le suivant : Rouge capteur, Noir capteur, Vert capteur, Bleu capteur, Rouge moteur, Noir moteur.
+
+Pour l’autre côté, l’ordre est le même en partant de la droite.
+
+Test du moteur
+Récupération des scripts de test :
+Sur le Raspberry :
+
+
+wget https://discourse.r2.enst.fr/uploads/short-url/6ecuEvdeSzLxuIw4GIsTxpurjrz.gz
+
+Optionnel :
+
+
+mv 6ecuEvdeSzLxuIw4GIsTxpurjrz.gz dc-motor-hat-tpt.tar.gz
+
+Décompresser le fichier :
+
+
+tar -xf dc-motor-hat-tpt.tar.gz
+
+Test des roues
+
+python3 dc-motor-hat-tpt/check_wiring.py

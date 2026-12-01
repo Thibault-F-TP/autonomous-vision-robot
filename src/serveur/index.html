@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contrôle Robot - Équipe 1</title>
+    <link rel="stylesheet" href="main.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header>
+        
+        <div class="brand">
+            <h1>Robot - Équipe 1</h1>
+         </div>
+        <div class="right-space">
+            <h1>MANUEL</h1>
+            <input type="checkbox" id="mode" class="toggle" value="auto">
+            <label for="mode" class="label">
+                <div class="ball"></div>
+            </label>
+            <h1>AUTOMATIQUE</h1>
+        </div>
+    </header>
+    <main class="container">
+        <section class="status-panel">
+            <div class="status-item">
+                <span class="status-label">Position:</span>
+                X: <span id="position-x">--</span>, Y: <span id="position-y">--</span>
+            </div>
+        </section>
+        <section id="manual-controls" class="game-controls">
+            <div class="row">
+                <button id="btn-up">Z</button>
+            </div>
+            <div class="row">
+                <button id="btn-left">Q</button>
+                <button id="btn-down">S</button>
+                <button id="btn-right">D</button>
+            </div>
+        </section>
+        <section id="auto-mode-panel" style="display: none;">
+            <h2>Mode Automatique Activé</h2>
+            <p>Le robot se déplace automatiquement.</p>
+            <div id="vision-container"> 
+                <canvas id="vision">
+
+                </canvas>
+            </div>
+        </section>
+    </main>
+    <script src="vision.js"></script>
+</body>
+</html>
